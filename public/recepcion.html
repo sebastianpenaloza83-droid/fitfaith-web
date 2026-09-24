@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Faith - Módulo de Recepción</title>
+    <link rel="icon" type="image/jpeg" href="escudo.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B00;
+            --primary-dark: #e05e00;
+            --dark-bg: #1A2229;
+            --dark-card: #252F38;
+            --light-bg: #F4F6F8;
+            --text-dark: #1A2229;
+            --transition: all 0.3s ease;
+
+            /* Alinea las variables de Bootstrap con la paleta de marca */
+            --bs-primary: #FF6B00;
+            --bs-primary-rgb: 255, 107, 0;
+            --bs-info: #1A2229;
+            --bs-info-rgb: 26, 34, 41;
+        }
+
+        * { font-family: 'Poppins', sans-serif; }
+
+        body { background-color: var(--light-bg); color: var(--text-dark); }
+
+        header {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .logo-text { font-weight: 700; font-size: 22px; letter-spacing: 0.3px; }
+        .logo-text span { color: var(--primary); }
+
+        h2.fw-bold, h4.fw-bold { color: var(--dark-bg); }
+
+        .card-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            padding: 35px;
+            border-top: 5px solid var(--primary);
+            margin-bottom: 30px;
+        }
+        .form-section-title {
+            color: var(--primary);
+            font-weight: 700;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            font-size: 1.25rem;
+        }
+        .info-label { font-size: 0.85rem; color: #6B7280; font-weight: 500; margin-bottom: 1px; }
+        .info-value { font-size: 1rem; color: #111827; font-weight: 600; margin-bottom: 12px; }
+
+        /* --- BOTONES: mismo lenguaje visual que index.html (píldora + glow naranja) --- */
+        .btn-primary-fit {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35);
+        }
+        .btn-primary-fit:hover { background-color: var(--primary-dark); color: white; transform: translateY(-1px); }
+
+        .btn-outline-light {
+            border-radius: 25px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .btn-outline-light:hover { background-color: var(--primary); border-color: var(--primary); }
+
+        .btn-secondary {
+            background-color: var(--dark-card) !important;
+            border: none !important;
+            border-radius: 25px;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover { background-color: var(--dark-bg) !important; }
+
+        .btn-dark {
+            background-color: var(--dark-bg);
+            border: none;
+            border-radius: 25px;
+        }
+        .btn-dark:hover { background-color: var(--dark-card); }
+
+        .btn-info {
+            background-color: var(--dark-bg) !important;
+            border: none !important;
+            color: white !important;
+            border-radius: 25px;
+        }
+        .btn-info:hover { background-color: var(--primary) !important; }
+
+        .btn-success {
+            background-color: #2E9E5B;
+            border: none;
+            border-radius: 25px;
+        }
+        .btn-success:hover { background-color: #257e49; }
+
+        .btn-outline-secondary { border-radius: 25px; }
+
+        /* --- TABLA --- */
+        .table-dark, thead.table-dark { --bs-table-bg: var(--dark-bg); }
+        .table > :not(caption) > * > * { vertical-align: middle; }
+        .table-hover > tbody > tr:hover > * { background-color: rgba(255, 107, 0, 0.06); }
+
+        /* Badge de número de matrícula (acento de marca) */
+        .badge.bg-primary {
+            background-color: var(--primary) !important;
+            font-weight: 700;
+        }
+        .badge.bg-secondary {
+            background-color: var(--dark-card) !important;
+        }
+
+        /* --- FORMULARIOS / FILTROS --- */
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 0, 0.2);
+        }
+
+        /* --- Detalle de matrícula, coherente con el naranja de marca --- */
+        #det-matricula.text-primary { color: var(--primary) !important; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-text">FIT <span>FAITH</span> | Panel de Recepción</div>
+        <a href="index.html" class="btn btn-outline-light btn-sm px-3 py-2 fw-semibold">← Volver a la Web</a>
+    </header>
+
+    <!-- VISTA 1: TABLA DE GESTIÓN DE AFILIADOS Y FILTROS -->
+    <div id="vista-tabla" class="container my-5" style="max-width: 1350px;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-dark">Gestión de Afiliados y Pagos</h2>
+            <button class="btn btn-primary-fit fw-bold px-4 py-2 shadow-sm" onclick="cargarAfiliados()">🔄 Actualizar Lista</button>
+        </div>
+
+        <!-- SECCIÓN DE FILTROS -->
+        <div class="card-container p-4 mb-4">
+            <h5 class="fw-bold text-dark mb-3">🔍 Filtros de Búsqueda</h5>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold text-muted small">Filtrar por Documento</label>
+                    <input type="text" id="filtro-documento" class="form-control" placeholder="Ej. 10203040" onkeyup="aplicarFiltros()">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold text-muted small">Filtrar por Matrícula</label>
+                    <input type="text" id="filtro-matricula" class="form-control" placeholder="Ej. 10452" onkeyup="aplicarFiltros()">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold text-muted small">Filtrar por Correo Electrónico</label>
+                    <input type="text" id="filtro-correo" class="form-control" placeholder="Ej. correo@mail.com" onkeyup="aplicarFiltros()">
+                </div>
+            </div>
+        </div>
+
+        <div class="card-container">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Matrícula</th>
+                            <th>Afiliado</th>
+                            <th>Documento</th>
+                            <th>Contacto</th>
+                            <th>Ubicación</th>
+                            <th>Plan / Pago</th>
+                            <th>Estado Pago</th>
+                            <th>Acciones / Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaAfiliados">
+                        <!-- Se llena dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA 2: PÁGINA COMPLETA DE DETALLES Y FOTO -->
+    <div id="vista-detalles" class="container my-5" style="display: none; max-width: 1350px;">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-dark">Detalles y Registro Fotográfico del Afiliado</h2>
+            <button class="btn btn-secondary fw-bold px-4 py-2 shadow-sm" onclick="volverATabla()">← Volver a la Lista</button>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card-container h-100">
+                    <h4 class="form-section-title">📋 Información Personal y de Pago</h4>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="info-label">Número de Matrícula</div>
+                            <div id="det-matricula" class="info-value text-primary fs-5"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-label">Nombre Completo</div>
+                            <div id="det-nombre" class="info-value fs-5"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-label">Tipo de Documento</div>
+                            <div id="det-tipodoc" class="info-value"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-label">Número de Documento</div>
+                            <div id="det-documento" class="info-value"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-label">Teléfono / Celular</div>
+                            <div id="det-telefono" class="info-value"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-label">Sexo</div>
+                            <div id="det-sexo" class="info-value"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-label">Correo Electrónico (E-mail)</div>
+                            <div id="det-email" class="info-value"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-label">Dirección de Residencia</div>
+                            <div id="det-direccion" class="info-value"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-label">Barrio / Sector</div>
+                            <div id="det-barrio" class="info-value"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-label">Ubicación (Ciudad, Departamento)</div>
+                            <div id="det-ubicacion" class="info-value"></div>
+                        </div>
+                        <div class="col-12">
+                            <div class="info-label">Forma de Pago</div>
+                            <div id="det-formapago" class="info-value"></div>
+                        </div>
+                        <div class="col-12 mt-1">
+                            <div class="info-label">Plan Adquirido</div>
+                            <div class="mt-1"><span id="det-plan" class="badge bg-secondary fs-6 px-3 py-2"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card-container h-100" style="display: flex; flex-direction: column; justify-content: flex-start;">
+                    <div class="w-100">
+                        <h4 class="form-section-title">📸 Captura de Fotografía</h4>
+                    </div>
+                    
+                    <div class="d-flex flex-column align-items-center mt-2">
+                        <div style="width: 100%; max-width: 300px; height: 180px; background: #111; border-radius: 10px; overflow: hidden; position: relative; display: flex; justify-content: center; align-items: center; margin-bottom: 12px; box-shadow: inset 0 3px 8px rgba(0,0,0,0.5);">
+                            <video id="video-camara" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover; display: none;"></video>
+                            <canvas id="canvas-foto" style="display: none;"></canvas>
+                            <img id="img-capturada" style="display: none; width: 100%; height: 100%; object-fit: cover;" alt="Foto capturada" />
+                            <div id="placeholder-camara" class="text-white text-center p-2">
+                                <p class="mb-0 fw-semibold" style="font-size: 0.9rem;">Cámara inactiva</p>
+                                <small class="text-muted" style="font-size: 0.75rem;">Presiona "Activar"</small>
+                            </div>
+                        </div>
+
+                        <div class="w-100" style="max-width: 300px;">
+                            <div class="d-flex gap-2 mb-2">
+                                <button type="button" class="btn btn-dark flex-fill fw-bold py-1 btn-sm" style="font-size: 0.85rem;" onclick="activarCamara()">Activar</button>
+                                <button type="button" class="btn btn-primary-fit flex-fill fw-bold py-1 btn-sm" style="font-size: 0.85rem;" onclick="tomarFoto()">Tomar Foto</button>
+                                <button type="button" class="btn btn-outline-secondary flex-fill fw-bold py-1 btn-sm text-dark bg-light" style="font-size: 0.85rem;" onclick="reiniciarCamara()">Repetir</button>
+                            </div>
+
+                            <button type="button" class="btn btn-success w-100 fw-bold py-2 btn-sm shadow-sm" style="font-size: 0.9rem;" onclick="guardarFotoEnBD()">Guardar Fotografía</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let streamCamara = null;
+        let idAfiliadoActual = null;
+        let fotoBase64 = null;
+        let afiliadoActualObj = null;
+        let listaAfiliadosGlobal = []; // Guardamos la lista original para los filtros
+
+        async function cargarAfiliados() {
+            try {
+                const res = await fetch('/api/afiliados');
+                listaAfiliadosGlobal = await res.json();
+                renderizarTabla(listaAfiliadosGlobal);
+            } catch (err) {
+                console.error("Error cargando afiliados:", err);
+            }
+        }
+
+        function renderizarTabla(afiliados) {
+            const tbody = document.getElementById('tablaAfiliados');
+            tbody.innerHTML = '';
+
+            if(afiliados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="text-center text-muted py-4">No se encontraron afiliados.</td></tr>`;
+                return;
+            }
+
+            afiliados.forEach((af, idx) => {
+                let badgeColor = 'bg-success';
+                if (af.estado_pago === 'Pendiente') badgeColor = 'bg-warning text-dark';
+                if (af.estado_pago === 'Vencido') badgeColor = 'bg-danger';
+
+                let matricula = af.matricula || af.numero_matricula || 'Sin matrícula';
+                let badgeMatricula = matricula === 'Sin matrícula' ? 'bg-secondary text-light' : 'bg-primary';
+                let tipoDoc = af.tipo_doc || af.tipo_identificacion || 'CC';
+                let numDoc = af.documento || af.documento_identificacion || 'N/A';
+                let tel = af.telefono || af.numero_celular || 'N/A';
+                let ciu = af.ciudad || af.ciudad_municipio || '';
+                let dep = af.departamento || '';
+                let pago = af.forma_pago || af.metodo_pago || 'No especificada';
+                let correo = af.email || af.e_mail || '';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><span class="badge ${badgeMatricula} fs-6">${matricula}</span></td>
+                        <td><strong>${af.nombre || af.nombre_completo}</strong><br><small class="text-muted">${af.sexo || ''}</small></td>
+                        <td>${tipoDoc}: ${numDoc}</td>
+                        <td>${correo}<br><small class="text-muted">📞 ${tel}</small></td>
+                        <td>${ciu}${dep ? ', ' + dep : ''}</td>
+                        <td><span class="badge bg-secondary">${af.plan || 'Plan'}</span><br><small class="text-muted">${pago}</small></td>
+                        <td><span class="badge ${badgeColor}">${af.estado_pago || 'Al día'}</span></td>
+                        <td>
+                            <div class="d-flex gap-2 align-items-center">
+                                <button class="btn btn-info btn-sm text-white fw-bold" onclick='verDetallesPagina(${JSON.stringify(af)})'>🔍 Ver</button>
+                                <select class="form-select form-select-sm" onchange="cambiarEstado(${af.id || af._id}, this.value)">
+                                    <option value="">Estado...</option>
+                                    <option value="Al día">Al día</option>
+                                    <option value="Pendiente">Pendiente</option>
+                                    <option value="Vencido">Vencido</option>
+                                </select>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // LÓGICA DE FILTRADO EN TIEMPO REAL
+        function aplicarFiltros() {
+            const valDoc = document.getElementById('filtro-documento').value.toLowerCase().trim();
+            const valMat = document.getElementById('filtro-matricula').value.toLowerCase().trim();
+            const valCorreo = document.getElementById('filtro-correo').value.toLowerCase().trim();
+
+            const filtrados = listaAfiliadosGlobal.filter(af => {
+                const doc = String(af.documento || af.documento_identificacion || '').toLowerCase();
+                const mat = String(af.matricula || af.numero_matricula || '').toLowerCase();
+                const mail = String(af.email || af.e_mail || '').toLowerCase();
+
+                const coincideDoc = valDoc === '' || doc.includes(valDoc);
+                const coincideMat = valMat === '' || mat.includes(valMat);
+                const coincideCorreo = valCorreo === '' || mail.includes(valCorreo);
+
+                return coincideDoc && coincideMat && coincideCorreo;
+            });
+
+            renderizarTabla(filtrados);
+        }
+
+        async function cambiarEstado(id, nuevoEstado) {
+            if (!nuevoEstado) return;
+            try {
+                const res = await fetch(`/api/afiliados/${id}/estado`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ estado_pago: nuevoEstado })
+                });
+                if (res.ok) cargarAfiliados();
+            } catch (err) {
+                console.error("Error al actualizar estado:", err);
+            }
+        }
+
+        function verDetallesPagina(af) {
+            afiliadoActualObj = af;
+            idAfiliadoActual = af.id || af._id;
+            
+            const matriculaTexto = af.matricula || af.numero_matricula || 'Sin matrícula';
+            const detMatriculaEl = document.getElementById('det-matricula');
+            detMatriculaEl.innerText = matriculaTexto;
+            detMatriculaEl.classList.toggle('text-primary', matriculaTexto !== 'Sin matrícula');
+            detMatriculaEl.classList.toggle('text-muted', matriculaTexto === 'Sin matrícula');
+            document.getElementById('det-nombre').innerText = af.nombre || af.nombre_completo || 'No registrado';
+            document.getElementById('det-tipodoc').innerText = af.tipo_doc || af.tipo_identificacion || 'No especificado';
+            document.getElementById('det-documento').innerText = af.documento || af.documento_identificacion || 'No registrado';
+            document.getElementById('det-telefono').innerText = af.telefono || af.numero_celular || 'No registrado';
+            document.getElementById('det-sexo').innerText = af.sexo || 'No especificado';
+            document.getElementById('det-email').innerText = af.email || af.e_mail || 'No registrado';
+            document.getElementById('det-direccion').innerText = af.direccion || af.direccion_residencia || 'Sin dirección';
+            document.getElementById('det-barrio').innerText = af.barrio || af.sector || 'No especificado';
+            
+            let ubicacionTexto = 'No especificada';
+            let ciu = af.ciudad || af.ciudad_municipio || '';
+            let dep = af.departamento || '';
+            if (ciu || dep) {
+                ubicacionTexto = `${ciu}${dep ? ', ' + dep : ''}`;
+            }
+            document.getElementById('det-ubicacion').innerText = ubicacionTexto;
+
+            document.getElementById('det-formapago').innerText = af.forma_pago || af.metodo_pago || 'No especificada';
+            document.getElementById('det-plan').innerText = af.plan || 'Plan Prime';
+            
+            const imgCapturada = document.getElementById('img-capturada');
+            const videoCamara = document.getElementById('video-camara');
+            const placeholderCamara = document.getElementById('placeholder-camara');
+
+            videoCamara.style.display = 'none';
+
+            if (af.foto) {
+                imgCapturada.src = af.foto;
+                imgCapturada.style.display = 'block';
+                placeholderCamara.style.display = 'none';
+                fotoBase64 = af.foto; 
+            } else {
+                imgCapturada.style.display = 'none';
+                placeholderCamara.style.display = 'block';
+                fotoBase64 = null;
+            }
+
+            document.getElementById('vista-tabla').style.display = 'none';
+            document.getElementById('vista-detalles').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function volverATabla() {
+            apagarCamara();
+            document.getElementById('vista-detalles').style.display = 'none';
+            document.getElementById('vista-tabla').style.display = 'block';
+        }
+
+        async function activarCamara() {
+            try {
+                streamCamara = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                const video = document.getElementById('video-camara');
+                video.srcObject = streamCamara;
+                video.style.display = 'block';
+                document.getElementById('placeholder-camara').style.display = 'none';
+                document.getElementById('img-capturada').style.display = 'none';
+                fotoBase64 = null; 
+            } catch (error) {
+                console.error("No se pudo acceder a la cámara:", error);
+                alert("Permiso de cámara denegado o el dispositivo no cuenta con cámara disponible.");
+            }
+        }
+
+        function tomarFoto() {
+            const video = document.getElementById('video-camara');
+            const canvas = document.getElementById('canvas-foto');
+            const imgCapturada = document.getElementById('img-capturada');
+
+            if (!streamCamara) {
+                alert("Primero debes activar la cámara.");
+                return;
+            }
+
+            canvas.width = 400;
+            canvas.height = 300;
+
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            fotoBase64 = canvas.toDataURL('image/jpeg', 0.8);
+
+            imgCapturada.src = fotoBase64;
+            imgCapturada.style.display = 'block';
+            video.style.display = 'none';
+        }
+
+        function reiniciarCamara() {
+            if (streamCamara) {
+                document.getElementById('img-capturada').style.display = 'none';
+                document.getElementById('video-camara').style.display = 'block';
+            }
+            fotoBase64 = null;
+        }
+
+        function apagarCamara() {
+            if (streamCamara) {
+                streamCamara.getTracks().forEach(track => track.stop());
+                streamCamara = null;
+            }
+        }
+
+        async function guardarFotoEnBD() {
+            if (!fotoBase64) {
+                alert("Primero debes capturar una foto.");
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/afiliados/${idAfiliadoActual}/foto`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ foto: fotoBase64 })
+                });
+
+                const resultado = await response.json();
+
+                if (response.ok) {
+                    alert("¡Guardado con éxito!");
+                    if (afiliadoActualObj) afiliadoActualObj.foto = fotoBase64; 
+                    volverATabla();
+                    cargarAfiliados(); 
+                } else {
+                    alert(`Error al guardar: ${resultado.error || 'No se pudo procesar'}`);
+                }
+            } catch (error) {
+                console.error("Error de red:", error);
+                alert("No se pudo conectar con el servidor para guardar la foto.");
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', cargarAfiliados);
+    </script>
+</body>
+</html>

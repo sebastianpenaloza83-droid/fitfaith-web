@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Faith - Fuerza Real · Fe Inquebrantable</title>
+    <link rel="icon" type="image/jpeg" href="escudo.jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           VARIABLES Y CONFIGURACIÓN BASE
+           ========================================================================== */
+        :root {
+            --primary: #FF6B00;       /* Naranja Acanto */
+            --dark-bg: #1A2229;       /* Gris Carbón Fondo */
+            --dark-card: #252F38;     /* Gris Secundario para Tarjetas */
+            --light-bg: #F4F6F8;      /* Fondo Claro */
+            --text-dark: #1A2229;
+            --text-light: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================================================
+           HEADER Y NAVEGACIÓN
+           ========================================================================== */
+        header {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 10px; }
+        .logo-text { font-weight: 700; font-size: 20px; letter-spacing: 1px; }
+        .logo-text span { color: var(--primary); }
+
+        nav { display: flex; gap: 20px; align-items: center; }
+        nav a { color: var(--text-light); text-decoration: none; font-weight: 600; font-size: 14px; transition: var(--transition); padding: 8px 12px; }
+        nav a:hover, nav a.active { color: var(--primary); }
+
+        .btn-soy-fitness {
+            background-color: var(--primary);
+            color: var(--text-light) !important;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+        .btn-soy-fitness:hover { background-color: #e05e00; transform: translateY(-2px); }
+
+        .menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+        .menu-toggle span { width: 25px; height: 3px; background-color: var(--text-light); transition: var(--transition); }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero { background-color: var(--dark-bg); color: var(--text-light); padding: 40px 5%; text-align: center; }
+        .hero h1 { font-size: 28px; margin-bottom: 10px; color: var(--text-light); }
+        .hero p { color: #A0AAB5; font-size: 14px; }
+
+        .btn-inscribete-hero {
+            background-color: var(--primary);
+            color: var(--text-light);
+            font-size: 18px;
+            font-weight: 700;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 30px;
+            margin-top: 20px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 107, 0, 0.4);
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-inscribete-hero:hover { transform: scale(1.05); background-color: #e05e00; }
+
+        .sede-info-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 30px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+        .info-card { background-color: var(--dark-card); border-left: 4px solid var(--primary); padding: 20px; border-radius: 6px; text-align: left; }
+        .info-card h3 { color: var(--primary); margin-bottom: 10px; font-size: 16px; text-transform: uppercase; }
+        .info-card p { color: #E2E8F0; font-size: 14px; margin-bottom: 5px; }
+
+        /* ==========================================================================
+           SECCIÓN PLANES
+           ========================================================================== */
+        .section-title { text-align: center; margin: 40px 0 20px; font-size: 24px; font-weight: 700; }
+        
+        .plans-grid { 
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+            gap: 25px; 
+            padding: 0 5%; 
+            max-width: 1200px; 
+            margin: 0 auto 40px; 
+        }
+        
+        .plan-card { 
+            background-color: var(--text-light); 
+            border-radius: 12px; 
+            padding: 30px 20px; 
+            text-align: center; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            border: 2px solid transparent; 
+            transition: var(--transition); 
+            position: relative; 
+            width: 100%;
+            max-width: 360px;
+        }
+        
+        .plan-card.featured { background-color: var(--dark-bg); color: var(--text-light); border-color: var(--primary); }
+        
+        .badge-featured { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background-color: var(--primary); color: var(--text-light); padding: 4px 15px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+        .plan-name { font-size: 22px; font-weight: 700; margin-bottom: 15px; }
+        .plan-price { font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+        .plan-price span { font-size: 14px; color: #718096; }
+        .plan-card.featured .plan-price span { color: #A0AAB5; }
+
+        .plan-features { list-style: none; margin: 20px 0; text-align: left; font-size: 14px; }
+        .plan-features li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .plan-features li::before { content: "✓"; color: var(--primary); font-weight: bold; }
+
+        .btn-plan { width: 100%; background-color: var(--primary); color: var(--text-light); border: none; padding: 12px; border-radius: 6px; font-weight: 700; cursor: pointer; transition: var(--transition); }
+        .btn-plan:hover { opacity: 0.9; transform: scale(1.02); }
+
+        /* ==========================================================================
+           HORARIO CLASES
+           ========================================================================== */
+        .classes-container { background-color: var(--text-light); margin: 0 5% 40px; padding: 30px 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); max-width: 1200px; margin-left: auto; margin-right: auto; }
+        .day-selector { display: flex; justify-content: space-between; overflow-x: auto; gap: 10px; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 1px solid #E2E8F0; }
+        .day-btn { background: none; border: none; padding: 8px 16px; font-weight: 600; cursor: pointer; border-radius: 4px; }
+        .day-btn.active { background-color: var(--dark-bg); color: var(--text-light); }
+        .class-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 10px; border-bottom: 1px dashed #E2E8F0; }
+        .class-time { font-weight: 700; color: var(--primary); font-size: 15px; min-width: 70px; }
+        .class-name { font-weight: 600; flex-grow: 1; padding-left: 20px; text-transform: uppercase; font-size: 14px; }
+        .class-duration { background-color: #EDF2F7; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; color: #4A5568; }
+
+        /* ==========================================================================
+           MODAL SOY FITNESS
+           ========================================================================== */
+        .auth-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(26, 34, 41, 0.85); justify-content: center; align-items: center; z-index: 2000; padding: 20px; overflow-y: auto; }
+        .auth-container { background-color: var(--text-light); width: 100%; max-width: 420px; border-radius: 16px; padding: 35px 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: var(--dark-bg); font-weight: bold; }
+        .auth-tabs { display: flex; margin-bottom: 25px; border-bottom: 2px solid #E2E8F0; }
+        .auth-tab { flex: 1; text-align: center; padding: 10px; cursor: pointer; font-weight: 700; color: #718096; transition: var(--transition); }
+        .auth-tab.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+        .auth-title { text-align: center; font-size: 22px; font-weight: 700; margin-bottom: 5px; color: var(--primary); }
+        .auth-subtitle { text-align: center; font-size: 12px; color: #718096; margin-bottom: 20px; }
+        .form-group { margin-bottom: 16px; position: relative; }
+        .form-input { width: 100%; height: 50px; background-color: var(--primary); color: var(--text-light); border: none; padding: 0 15px; border-radius: 8px; font-size: 15px; }
+        .form-input::placeholder { color: rgba(255,255,255,0.8); }
+        .form-input:focus { outline: 2px solid var(--dark-bg); }
+        .validation-text { font-size: 11px; color: #FFD1D1; margin-top: 4px; padding-left: 5px; font-weight: 600; }
+        
+        .btn-auth-submit { width: 100%; background-color: var(--dark-bg); color: var(--text-light); border: none; padding: 14px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 10px; transition: var(--transition); text-transform: uppercase; }
+        .btn-auth-submit:hover { background-color: #2d3748; }
+
+        /* ==========================================================================
+           PANTALLAS COMPLETAS DE EMBUDO (ESTILO SMART FIT ACTUALIZADO)
+           ========================================================================== */
+        .fullscreen-checkout {
+            display: none; 
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background-color: #FFFFFF;
+            z-index: 3000;
+            overflow-y: auto;
+            color: #111827;
+        }
+
+        .checkout-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+            padding: 0 5%;
+            border-bottom: 1px solid #E5E7EB;
+            position: sticky;
+            top: 0;
+            background-color: #FFFFFF;
+            z-index: 10;
+        }
+
+        .btn-back-checkout {
+            background: none; border: none;
+            font-size: 22px; color: #374151;
+            cursor: pointer; display: flex; align-items: center; gap: 8px;
+            font-weight: 600;
+        }
+        .btn-back-checkout:hover { color: var(--primary); }
+
+        /* Paso 1: Tarjetas Selectoras con textos optimizados */
+        .selector-cards-container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .sel-card {
+            background: #FFFFFF;
+            border: 2px solid #E5E7EB;
+            border-radius: 16px;
+            padding: 35px 25px;
+            width: 340px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .sel-card:hover { border-color: #9CA3AF; }
+        .sel-card.active {
+            border-color: var(--primary);
+            background-color: #FFF8F4;
+            box-shadow: 0 10px 25px -5px rgba(255, 107, 0, 0.15);
+        }
+
+        .sel-card-title { font-size: 22px; font-weight: 700; color: #111827; }
+        .sel-card-price { font-size: 36px; font-weight: 700; color: var(--primary); margin: 12px 0 6px; }
+        .sel-card-price span { font-size: 16px; color: #6B7280; font-weight: 400; }
+        .sel-card-desc { font-size: 13px; color: #6B7280; }
+        .sel-features-list { text-align: left; font-size: 14px; color: #4B5563; list-style: none; padding: 0; margin-top: 20px; line-height: 1.8; }
+
+        .selector-bottom-fixed {
+            position: fixed;
+            bottom: 0; left: 0; width: 100%;
+            background: #FFFFFF;
+            border-top: 1px solid #E5E7EB;
+            padding: 18px 5%;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+            z-index: 20;
+        }
+
+        .selector-bottom-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-detalles-compra {
+            background: #FFFFFF; border: 1px solid #D1D5DB; color: #374151; font-weight: 700; font-size: 15px; padding: 14px 28px; border-radius: 25px; cursor: pointer; transition: all 0.2s;
+        }
+        .btn-detalles-compra:hover { background: #F3F4F6; color: var(--primary); border-color: var(--primary); }
+
+        .btn-continuar-reg {
+            background: var(--primary); color: #FFFFFF; border: none; font-weight: 700; font-size: 15px; padding: 14px 40px; border-radius: 25px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3); text-transform: uppercase;
+        }
+        .btn-continuar-reg:hover { background: #e05e00; }
+
+        /* Estructura del Formulario (Optimizado Tamaño Smart Fit) */
+        .checkout-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; min-height: calc(100vh - 75px); }
+        .checkout-form-area { padding: 50px 10%; max-width: 780px; margin: 0 auto; width: 100%; }
+        
+        .checkout-title { font-size: 28px; font-weight: 700; color: #111827; margin-bottom: 30px; letter-spacing: -0.5px; }
+
+        .sf-group { margin-bottom: 24px; }
+        
+        /* Etiquetas en Mayúscula, Negrita y más Grandes */
+        .sf-group label { 
+            display: block; 
+            font-size: 14px; 
+            font-weight: 700; 
+            color: #1F2937; 
+            margin-bottom: 10px; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px;
+        }
+        
+        /* Inputs Robustos con altura Smart Fit (56px) y letra de 16px */
+        .sf-input { 
+            width: 100%; 
+            height: 56px; 
+            border: 1px solid #D1D5DB; 
+            border-radius: 6px; 
+            padding: 0 16px; 
+            font-size: 16px; 
+            color: #111827; 
+            background: #FFFFFF; 
+            transition: all 0.2s; 
+        }
+        .sf-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.15); }
+
+        /* Campo de Teléfono Robusto */
+        .sf-phone-wrapper { display: flex; border: 1px solid #D1D5DB; border-radius: 6px; overflow: hidden; height: 56px; }
+        .sf-phone-wrapper:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.15); }
+        .sf-prefix { background: #F3F4F6; padding: 0 16px; display: flex; align-items: center; font-size: 16px; color: #4B5563; font-weight: 600; border-right: 1px solid #D1D5DB; }
+        .sf-phone-input { border: none; width: 100%; padding: 0 16px; font-size: 16px; outline: none; }
+
+        /* Listado de Checkboxes y Opt-ins más grandes y legibles */
+        .sf-opt-in-list { margin: 35px 0; display: flex; flex-direction: column; gap: 18px; }
+        .sf-check-row { display: flex; align-items: flex-start; gap: 14px; font-size: 14px; color: #374151; cursor: pointer; line-height: 1.5; }
+        
+        /* Checkbox aumentado para fácil pulsación táctil */
+        .sf-check-row input { 
+            margin-top: 2px; 
+            width: 20px; 
+            height: 20px; 
+            accent-color: var(--primary); 
+            cursor: pointer; 
+            flex-shrink: 0;
+        }
+        .sf-check-row a { color: #0284C7; text-decoration: none; font-weight: 600; }
+        .sf-check-row a:hover { text-decoration: underline; }
+
+        /* Botón de Continuar Formulario Gigante y Premium */
+        .btn-sf-continue { 
+            width: 100%; 
+            height: 58px; 
+            background-color: var(--primary); 
+            color: #FFFFFF; 
+            border: none; 
+            border-radius: 29px; 
+            font-size: 18px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            transition: background 0.2s; 
+            box-shadow: 0 4px 14px rgba(255, 107, 0, 0.3); 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px; 
+        }
+        .btn-sf-continue:hover { background-color: #e05e00; }
+
+        .credit-card-box-animated {
+            background-color: #F8FAFC;
+            border: 1px dashed var(--primary);
+            border-radius: 8px;
+            padding: 24px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* Sidebar del resumen de compra con textos escalados */
+        .checkout-sidebar { background-color: #F8FAFC; border-left: 1px solid #E5E7EB; padding: 50px 8%; }
+        .sidebar-title { font-size: 22px; font-weight: 700; color: #111827; margin-bottom: 25px; }
+
+        .summary-card-white { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .summary-card-white h4 { font-size: 16px; font-weight: 700; color: #111827; }
+        .summary-card-white p { font-size: 14px; color: #6B7280; margin-top: 6px; }
+
+        .summary-plan-box { background-color: #252F38; color: #FFFFFF; border-radius: 8px; overflow: hidden; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .summary-plan-top { padding: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 20px; font-weight: 700; }
+        .summary-plan-banner { background-color: #ECFDF5; color: #065F46; padding: 14px 20px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; line-height: 1.4; }
+
+        .cost-item { display: flex; justify-content: space-between; font-size: 15px; color: #4B5563; margin-bottom: 16px; }
+        .cost-item strong { color: #111827; font-weight: 700; }
+        .cost-divider { height: 1px; background: #E5E7EB; margin: 20px 0; }
+        .cost-today { display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 700; color: #111827; }
+        .cost-today strong { color: var(--primary); font-size: 26px; }
+
+        footer { background-color: var(--dark-bg); color: var(--text-light); text-align: center; padding: 20px; font-size: 12px; margin-top: 40px; border-top: 3px solid var(--primary); }
+
+        /* Media Queries */
+        @media (min-width: 768px) { .hero h1 { font-size: 36px; } .sede-info-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .hero h1 { font-size: 42px; } .sede-info-grid { grid-template-columns: repeat(3, 1fr); } .logo-text { font-size: 24px; } }
+        
+        @media (max-width: 991px) {
+            .checkout-grid { grid-template-columns: 1fr; }
+            .checkout-sidebar { border-left: none; border-bottom: 1px solid #E5E7EB; padding: 35px 6%; order: -1; }
+            .checkout-form-area { padding: 35px 6%; }
+        }
+        @media (max-width: 767px) {
+            nav { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background-color: var(--dark-bg); padding: 20px; }
+            nav.open { display: flex; } .menu-toggle { display: flex; }
+            .selector-bottom-content { flex-direction: column; gap: 12px; }
+            .btn-detalles-compra, .btn-continuar-reg { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-text">FIT<span>FAITH</span></div>
+        </div>
+        <button class="menu-toggle" id="mobile-menu-btn"><span></span><span></span><span></span></button>
+        <nav id="nav-menu">
+            <a href="#" class="active" onclick="navegarA('inicio', this)">Inicio</a>
+            <a href="#" onclick="navegarA('sedes', this)">Sedes</a>
+            <a href="#" onclick="navegarA('planes', this)">Planes</a>
+            <a href="#" onclick="navegarA('clases', this)">Clases</a>
+            <button class="btn-soy-fitness" id="soy-fitness-btn">Soy Fitness</button>
+        </nav>
+    </header>
+
+    <section class="hero" id="seccion-hero">
+        <div id="hero-welcome-text">
+            <h1>Sede Poblado 1</h1>
+            <p>Fuerza Real · Fe Inquebrantable</p>
+            <button class="btn-inscribete-hero" onclick="abrirSelectorPlanes('Prime', 100000)">¡Inscríbete ya!</button>
+        </div>
+        
+        <div class="sede-info-grid" id="bloque-sedes-info">
+            <div class="info-card">
+                <h3>Horario</h3>
+                <p><strong>Lun a Jue:</strong> 5am - 12m y 2pm - 9pm</p>
+                <p><strong>Vie:</strong> 5am - 8pm | <strong>Sáb:</strong> 7am - 12m y 2pm - 5pm</p>
+                <p><strong>Dom/Festivos:</strong> 8am - 12m</p>
+            </div>
+            <div class="info-card">
+                <h3>Dirección</h3>
+                <p>Calle 34 # 20-70</p>
+                <p>Poblado 1 Pereira (Cód. Postal: 660001)</p>
+            </div>
+            <div class="info-card">
+                <h3>Áreas Disponibles</h3>
+                <p>Zona Cardio · Musculación · Peso Libre</p>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <div id="contenedor-vista-planes">
+            <div class="section-title">Elige el plan de tu preferencia</div>
+            <div class="plans-grid">
+                
+                <div class="plan-card">
+                    <div class="plan-name">Plan Active</div>
+                    <div class="plan-price">$80.000<span>/mes</span></div>
+                    <p style="font-size: 11px; color:#718096;">Inscripción: $ 9.900</p>
+                    <ul class="plan-features">
+                        <li>Entrena cuando quieras en la sede de elección</li>
+                        <li>Acceso a todas las áreas de la sede</li>
+                        <li>Fit Faith App (Plan personalizado)</li>
+                        <li>Clases grupales con profesores</li> 
+                        <li>Sin cláusulas de permanencia</li>
+                    </ul> 
+                   <button class="btn-plan" onclick="abrirSelectorPlanes('Active', 80000)">Comienza ahora</button>
+               </div>
+
+                <div class="plan-card featured">
+                    <div class="badge-featured">El más destacado</div>
+                    <div class="plan-name">Plan Prime</div>
+                    <div class="plan-price" style="color: var(--primary);">$100.000<span>/mes</span></div>
+                    <p style="font-size: 11px; color:#A0AAB5;">Inscripción: $ 9.900 | 6 meses de fidelidad</p>
+                    <ul class="plan-features">
+                        <li>Acceso total (Beneficios Active incluidos)</li>
+                        <li>Derecho a traer un invitado 5 veces al mes</li>
+                        <li>Descuentos exclusivos en Personalizado</li>
+                        <li>Kit de Bienvenida Fit Faith (Camiseta)</li>
+                    </ul>
+                    <button class="btn-plan" style="background-color: var(--text-light); color: var(--dark-bg);" onclick="abrirSelectorPlanes('Prime', 100000)">Comienza ahora</button>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="contenedor-vista-clases">
+            <div class="section-title">Horario de clases grupales</div>
+            <div class="classes-container">
+                <div class="day-selector">
+                    <button class="day-btn active">LUN</button><button class="day-btn">MAR</button><button class="day-btn">MIÉ</button><button class="day-btn">JUE</button><button class="day-btn">VIE</button><button class="day-btn">SÁB</button><button class="day-btn">DOM</button>
+                </div>
+                <div class="class-row"><div class="class-time">06:15</div><div class="class-name">Fit Cycling</div><div class="class-duration">45 min</div></div>
+                <div class="class-row"><div class="class-time">17:15</div><div class="class-name">Fit Estiramiento</div><div class="class-duration">45 min</div></div>
+                <div class="class-row"><div class="class-time">18:15</div><div class="class-name">Fit Rumba</div><div class="class-duration">45 min</div></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="auth-modal" id="auth-modal-screen">
+        <div class="auth-container">
+            <span class="close-modal" id="close-modal-btn">&times;</span>
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+                <div class="auth-tab" onclick="switchAuthTab('register')">Registro</div>
+            </div>
+            <div id="form-login-block" class="auth-form active">
+                <div class="auth-title">Plataforma de Miembros</div>
+                <div class="auth-subtitle">Ingresa tus credenciales para acceder</div>
+                <form onsubmit="event.preventDefault(); alert('Sesión iniciada con éxito.');">
+                    <div class="form-group"><input type="email" class="form-input" placeholder="Correo electrónico registrado" required></div>
+                    <div class="form-group"><input type="password" class="form-input" placeholder="Contraseña" required></div>
+                    <button type="submit" class="btn-auth-submit">Iniciar Sesión</button>
+                </form>
+            </div>
+            <div id="form-register-block" class="auth-form">
+                <div class="auth-title">Registro App</div>
+                <div class="auth-subtitle">Crea tu cuenta de acceso a Soy Fitness</div>
+                <form id="app-reg-form" onsubmit="procesarRegistroApp(event)">
+                    <div class="form-group"><input type="text" class="form-input" placeholder="Nombre completo" required></div>
+                    <div class="form-group"><input type="number" class="form-input" placeholder="Número de Documento" required></div>
+                    <div class="form-group"><input type="email" class="form-input" placeholder="Correo electrónico" required></div>
+                    <div class="form-group"><input type="password" id="app-pwd-1" class="form-input" placeholder="Crea una contraseña" minlength="6" required></div>
+                    <div class="form-group">
+                        <input type="password" id="app-pwd-2" class="form-input" placeholder="Confirma tu contraseña" minlength="6" required>
+                        <div id="pwd-error-msg" class="validation-text" style="display: none;">⚠️ Las contraseñas no coinciden</div>
+                    </div>
+                    <button type="submit" class="btn-auth-submit">Registrarme en la App</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="fullscreen-checkout" id="pantalla-selector-planes">
+        <div class="checkout-navbar">
+            <button class="btn-back-checkout" onclick="cerrarSelectorPlanes()"><span>←</span> Volver a la web</button>
+            <div class="logo-text" style="color: #1A2229;">FIT<span>FAITH</span></div>
+            <div style="width: 100px;"></div>
+        </div>
+
+        <div style="padding: 40px 5%; max-width: 1000px; margin: 0 auto; text-align: center; padding-bottom: 130px;">
+            <h2 style="font-size: 28px; font-weight: 700; color: #111827; margin-bottom: 5px;">Elige el plan de tu preferencia</h2>
+            <p style="color: #6B7280; font-size: 15px; margin-bottom: 35px;">Sede Poblado 1 · Entrena sin límites</p>
+
+            <div class="selector-cards-container">
+                <div class="sel-card" id="selector-card-Active" onclick="pisarPlanEnSelector('Active', 80000)">
+                    <div>
+                        <div class="sel-card-title">Plan Active</div>
+                        <div class="sel-card-price" style="color:#111827;">$80.000<span>/mes</span></div>
+                        <div class="sel-card-desc">Inscripción: $9.900</div>
+                        <hr style="border-color: #F3F4F6; margin: 18px 0;">
+                        <ul class="sel-features-list">
+                            <li>✓ Entrena cuando quieras en la sede</li>
+                            <li>✓ Acceso a todas las áreas</li>
+                            <li>✓ Fit Faith App incluida</li>
+                            <li>✓ Sin cláusulas de permanencia</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="sel-card active" id="selector-card-Prime" onclick="pisarPlanEnSelector('Prime', 100000)">
+                    <div class="badge-featured" style="top: -14px;">El más destacado</div>
+                    <div>
+                        <div class="sel-card-title" style="color: var(--primary);">Plan Prime</div>
+                        <div class="sel-card-price">$100.000<span>/mes</span></div>
+                        <div class="sel-card-desc">Inscripción: $9.900 | 6 meses de fidelidad</div>
+                        <hr style="border-color: #F3F4F6; margin: 18px 0;">
+                        <ul class="sel-features-list">
+                            <li>✓ Acceso total (Beneficios Active)</li>
+                            <li>✓ Trae un invitado 5 veces al mes</li>
+                            <li>✓ Descuentos en Personalizado</li>
+                            <li>✓ Kit de Bienvenida (Camiseta)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="selector-bottom-fixed">
+            <div class="selector-bottom-content">
+                <button class="btn-detalles-compra" onclick="mostrarDetallesCompra()">Detalles de la compra</button>
+                <button class="btn-continuar-reg" onclick="avanzarAlRegistroPaso2()">Continuar al registro</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="fullscreen-checkout" id="pantalla-checkout">
+        <div class="checkout-navbar">
+            <button class="btn-back-checkout" onclick="volverAlPaso1Selector()"><span>←</span> Volver a elegir plan</button>
+            <div class="logo-text" style="color: #1A2229;">FIT<span>FAITH</span></div>
+            <div style="width: 100px;"></div>
+        </div>
+
+        <div class="checkout-grid">
+            <div class="checkout-form-area">
+                <div class="checkout-title">Crea un usuario para continuar</div>
+
+                <form id="form-embudo-ventas" onsubmit="avanzarAlPaso3Pago(event)">
+                    <div class="sf-group">
+                        <label>Tipo de Identificación</label>
+                        <select class="sf-input" required><option value="" disabled selected>Tipo de Identificación</option><option>Cédula de Ciudadanía</option><option>Cédula de Extranjería</option><option>Pasaporte</option></select>
+                    </div>
+                    <div class="sf-group"><label>Documento de Identificación</label><input type="number" class="sf-input" placeholder="Ingrese su documento sin puntos" required></div>
+                    <div class="sf-group"><label>Nombre Completo</label><input type="text" class="sf-input" placeholder="Ingrese su nombre completo" required></div>
+                    <div class="sf-group"><label>E-mail</label><input type="email" class="sf-input" placeholder="Ej: atleta@fitfaith.com" required></div>
+                    <div class="sf-group"><label>Sexo</label><select class="sf-input" required><option value="" disabled selected>Toque para elegir</option><option>Hombre</option><option>Mujer</option></select></div>
+                    <div class="sf-group"><label>Número de Celular</label><div class="sf-phone-wrapper"><span class="sf-prefix">🇨🇴</span><input type="tel" class="sf-phone-input" placeholder="321 1234567" pattern="[0-9]{10}" required></div></div>
+                    <div class="sf-group"><label>Fecha de Nacimiento</label><input type="date" class="sf-input" required></div>
+                    
+                    <div class="sf-opt-in-list">
+                        <label class="sf-check-row"><input type="checkbox" checked><span>Acepto recibir comunicaciones por e-mail y SMS</span></label>
+                        <label class="sf-check-row" style="margin-top: 5px;"><input type="checkbox" required><span>Acepto el tratamiento de mis datos según <a href="#politica" target="_blank">La política de datos</a>.</span></label>
+                    </div>
+
+                    <button type="submit" class="btn-sf-continue">Continuar con el registro</button>
+                </form>
+            </div>
+
+            <div class="checkout-sidebar">
+                <div class="sidebar-title">Detalles de la compra</div>
+                <div class="summary-card-white"><h4>Sede Poblado 1</h4><p>Calle 34 # 20-70, Poblado 1 Pereira</p></div>
+                <div class="summary-plan-box">
+                    <div class="summary-plan-top"><span id="resumen-nombre-plan">Plan Prime</span></div>
+                    <div class="summary-plan-banner" id="resumen-perk-plan">📢 Con el plan Prime puedes entrenar en varias sedes e invitar amigos!</div>
+                </div>
+                <div class="cost-item"><span>1ª Mensualidad</span><strong id="resumen-cobro-mensualidad">$ 100.000</strong></div>
+                <div class="cost-item"><span>Mensualidades pendientes</span><strong id="resumen-precio-mensual">$ 100.000/mes</strong></div>
+                <div class="cost-item"><span>Inscripción</span><strong>$ 9.900</strong></div>
+                <div class="cost-divider"></div>
+                <div class="cost-today"><span>Total a pagar hoy</span><strong id="resumen-total-hoy">$ 109.900</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fullscreen-checkout" id="pantalla-checkout-paso3">
+        <div class="checkout-navbar">
+            <button class="btn-back-checkout" onclick="regresarAlPaso2DatosPersonales()"><span>←</span> Volver a datos personales</button>
+            <div class="logo-text" style="color: #1A2229;">FIT<span>FAITH</span></div>
+            <div style="width: 100px;"></div>
+        </div>
+
+        <div class="checkout-grid">
+            <div class="checkout-form-area">
+                <div class="checkout-title">Datos de Ubicación y Pago</div>
+
+                <form id="form-pago-paso3" onsubmit="finalizarCompraTotal(event)">
+                    
+                    <div class="sf-group">
+                        <label>Departamento</label>
+                        <select class="sf-input" id="sf-depto" onchange="cargarCiudadesDinamicas()" required>
+                            <option value="" disabled selected>Seleccione un departamento</option>
+                            <option value="Amazonas">Amazonas</option>
+                            <option value="Antioquia">Antioquia</option>
+                            <option value="Arauca">Arauca</option>
+                            <option value="Atlantico">Atlántico</option>
+                            <option value="Bogota">Bogotá D.C.</option>
+                            <option value="Bolivar">Bolívar</option>
+                            <option value="Boyaca">Boyacá</option>
+                            <option value="Caldas">Caldas</option>
+                            <option value="Caqueta">Caquetá</option>
+                            <option value="Casanare">Casanare</option>
+                            <option value="Cauca">Cauca</option>
+                            <option value="Cesar">Cesar</option>
+                            <option value="Choco">Chocó</option>
+                            <option value="Cordoba">Córdoba</option>
+                            <option value="Cundinamarca">Cundinamarca</option>
+                            <option value="Guainia">Guainía</option>
+                            <option value="Guaviare">Guaviare</option>
+                            <option value="Huila">Huila</option>
+                            <option value="LaGuajira">La Guajira</option>
+                            <option value="Magdalena">Magdalena</option>
+                            <option value="Meta">Meta</option>
+                            <option value="Narino">Nariño</option>
+                            <option value="NorteSantander">Norte de Santander</option>
+                            <option value="Putumayo">Putumayo</option>
+                            <option value="Quindio">Quindío</option>
+                            <option value="Risaralda">Risaralda</option>
+                            <option value="SanAndres">San Andrés y Providencia</option>
+                            <option value="Santander">Santander</option>
+                            <option value="Sucre">Sucre</option>
+                            <option value="Tolima">Tolima</option>
+                            <option value="Valle">Valle del Cauca</option>
+                            <option value="Vaupes">Vaupés</option>
+                            <option value="Vichada">Vichada</option>
+                        </select>
+                    </div>
+
+                    <div class="sf-group">
+                        <label>Ciudad / Municipio</label>
+                        <select class="sf-input" id="sf-ciudad" required>
+                            <option value="" disabled selected>Seleccione primero un departamento</option>
+                        </select>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="sf-group">
+                            <label>Código Postal</label>
+                            <input type="number" class="sf-input" placeholder="Ej: 660001" required>
+                        </div>
+                        <div class="sf-group">
+                            <label>Estrato</label>
+                            <select class="sf-input" required>
+                                <option value="" disabled selected>Estrato</option>
+                                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="sf-group">
+                        <label>Sector / Barrio</label>
+                        <input type="text" class="sf-input" placeholder="Ej: El Poblado, Centro" required>
+                    </div>
+
+                    <div class="sf-group">
+                        <label>Dirección de Residencia</label>
+                        <input type="text" class="sf-input" placeholder="Ej: Calle 10 # 5-20 Apto 301" required>
+                    </div>
+
+                    <div class="sf-group" style="margin-top: 30px;">
+                        <label>Forma de Pago</label>
+                        <select class="sf-input" id="sf-forma-pago" onchange="evaluarMetodoPago()" required>
+                            <option value="" disabled selected>Seleccione método de pago</option>
+                            <option value="credito">Tarjeta de Crédito</option>
+                            <option value="debito">Tarjeta de Débito</option>
+                        </select>
+                    </div>
+
+                    <div class="credit-card-box-animated" id="box-tarjeta-segura">
+                        <h4 style="font-size: 14px; color: var(--dark-bg); font-weight:700; margin-bottom:15px; text-transform:uppercase;">💳 Información de Tarjeta Segura</h4>
+                        
+                        <div class="sf-group">
+                            <label>Número de Tarjeta</label>
+                            <input type="text" class="sf-input" id="sf-card-number" placeholder="0000 0000 0000 0000" maxlength="19">
+                        </div>
+
+                        <div class="sf-group">
+                            <label>Nombre del Titular (Como aparece en la tarjeta)</label>
+                            <input type="text" class="sf-input" id="sf-card-name" placeholder="Ej: JUAN PEREZ">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="sf-group">
+                                <label>Fecha de Vence</label>
+                                <input type="text" class="sf-input" id="sf-card-date" placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="sf-group">
+                                <label>Código Seguro (CCV)</label>
+                                <input type="password" class="sf-input" id="sf-card-ccv" placeholder="123" maxlength="4">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-sf-continue" style="margin-top: 30px;">Finalizar compra</button>
+                </form>
+            </div>
+
+            <div class="checkout-sidebar">
+                <div class="sidebar-title">Detalles de la compra</div>
+                <div class="summary-card-white"><h4>Sede Poblado 1</h4><p>Calle 34 # 20-70, Poblado 1 Pereira</p></div>
+                <div class="summary-plan-box">
+                    <div class="summary-plan-top"><span id="resumen-nombre-plan-p3">Plan Prime</span></div>
+                    <div class="summary-plan-banner" id="resumen-perk-plan-p3">📢 Con el plan Prime puedes entrenar en varias sedes e invitar amigos!</div>
+                </div>
+                <div class="cost-item"><span>1ª Mensualidad</span><strong id="resumen-cobro-mensualidad-p3">$ 100.000</strong></div>
+                <div class="cost-item"><span>Mensualidades pendientes</span><strong id="resumen-precio-mensual-p3">$ 100.000/mes</strong></div>
+                <div class="cost-item"><span>Inscripción</span><strong>$ 9.900</strong></div>
+                <div class="cost-divider"></div>
+                <div class="cost-today"><span>Total a pagar hoy</span><strong id="resumen-total-hoy-p3">$ 109.900</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2026 FIT FAITH. Todos los derechos reservados.</p></footer>
+
+    <script>
+        // --- BASE DE DATOS GEOGRÁFICA COLOMBIA ---
+        const bdCiudades = {
+            "Amazonas": ["Leticia (Capital)", "Puerto Nariño", "El Encanto", "La Chorrera", "Tarapacá"],
+            "Antioquia": ["Medellín (Capital)", "Bello", "Itagüí", "Envigado", "Rionegro", "Apartadó", "Turbo", "Caucasia", "Santa Fé de Antioquia", "Guatapé", "Jericó"],
+            "Arauca": ["Arauca (Capital)", "Tame", "Saravena", "Arauquita", "Fortul"],
+            "Atlantico": ["Barranquilla (Capital)", "Soledad", "Malambo", "Puerto Colombia", "Sabanalarga", "Baranoa"],
+            "Bogota": ["Usaquén", "Chapinero", "Suba", "Kennedy", "Bosa", "Fontibón", "Engativá", "Ciudad Bolívar", "Teusaquillo", "Barrios Unidos"],
+            "Bolivar": ["Cartagena de Indias (Capital)", "Magangué", "Turbaco", "El Carmen de Bolívar", "Mompox", "Arjona"],
+            "Boyaca": ["Tunja (Capital)", "Duitama", "Sogamoso", "Chiquinquirá", "Villa de Leyva", "Paipa", "Puerto Boyacá"],
+            "Caldas": ["Manizales (Capital)", "Chinchiná", "Villamaría", "La Dorada", "Riosucio", "Salamina", "Anserma"],
+            "Caqueta": ["Florencia (Capital)", "San Vicente del Caguán", "Puerto Rico", "Belén de los Andaquíes", "Curillo"],
+            "Casanare": ["Yopal (Capital)", "Aguazul", "Paz de Ariporo", "Villanueva", "Tauramena"],
+            "Cauca": ["Popayán (Capital)", "Santander de Quilichao", "Puerto Tejada", "Patía", "Silvia", "Guapi"],
+            "Cesar": ["Valledupar (Capital)", "Aguachica", "Agustín Codazzi", "Bosconia", "El Copey"],
+            "Choco": ["Quibdó (Capital)", "Istmina", "Condoto", "Bahía Solano", "Nuquí", "Acandí"],
+            "Cordoba": ["Montería (Capital)", "Cereté", "Lorica", "Sahagún", "Montelíbano", "Planeta Rica"],
+            "Cundinamarca": ["Soacha", "Zipaquirá", "Facatativá", "Chía", "Girardot", "Fusagasugá", "Funza", "Mosquera", "Madrid"],
+            "Guainia": ["Inírida (Capital)", "Barrancominas", "San Felipe", "Puerto Colombia"],
+            "Guaviare": ["San José del Guaviare (Capital)", "Calamar", "El Retorno", "Miraflores"],
+            "Huila": ["Neiva (Capital)", "Pitalito", "Garzón", "La Plata", "Campoalegre", "San Agustín"],
+            "LaGuajira": ["Riohacha (Capital)", "Maicao", "Uribia", "San Juan del Cesar", "Fonseca"],
+            "Magdalena": ["Santa Marta (Capital)", "Ciénaga", "Fundación", "El Banco", "Plato", "Aracataca"],
+            "Meta": ["Villavicencio (Capital)", "Acacías", "Granada", "Puerto López", "San Martín"],
+            "Narino": ["San Juan de Pasto (Capital)", "Tumaco", "Ipiales", "Túquerres", "La Unión"],
+            "NorteSantander": ["Cúcuta (Capital)", "Ocaña", "Pamplona", "Villa del Rosario", "Los Patios", "Tibú"],
+            "Putumayo": ["Mocoa (Capital)", "Puerto Asís", "Orito", "Valle del Guamuez", "Sibundoy"],
+            "Quindio": ["Armenia (Capital)", "Calarcá", "Salento", "Filandia", "Quimbaya", "Montenegro"],
+            "Risaralda": ["Pereira (Capital)", "Santa Rosa de Cabal", "Dosquebradas", "La Virginia", "Belén de Umbría", "Marsella", "Quinchía", "Santuario"],
+            "SanAndres": ["San Andrés (Capital)", "Providencia"],
+            "Santander": ["Bucaramanga (Capital)", "Floridablanca", "Girón", "Piedecuesta", "Barrancabermeja", "San Gil", "Socorro", "Barichara"],
+            "Sucre": ["Sincelejo (Capital)", "Corozal", "Tolú", "San Onofre", "Sampués"],
+            "Tolima": ["Ibagué (Capital)", "Espinal", "Melgar", "Mariquita", "Honda", "Líbano"],
+            "Valle": ["Cali (Capital)", "Buenaventura", "Palmira", "Tuluá", "Cartago", "Buga", "Jamundí", "Yumbo"],
+            "Vaupes": ["Mitú (Capital)", "Carurú", "Taraira", "Pacoa"],
+            "Vichada": ["Puerto Carreño (Capital)", "La Primavera", "Santa Rosalía", "Cumaribo"]
+        };
+
+        function cargarCiudadesDinamicas() {
+            const deptoSeleccionado = document.getElementById('sf-depto').value;
+            const cajaCiudades = document.getElementById('sf-ciudad');
+            cajaCiudades.innerHTML = '<option value="" disabled selected>Seleccione una ciudad / municipio</option>';
+            if(bdCiudades[deptoSeleccionado]) {
+                bdCiudades[deptoSeleccionado].forEach(ciudad => {
+                    const elOpt = document.createElement('option');
+                    elOpt.value = ciudad; elOpt.innerText = ciudad;
+                    cajaCiudades.appendChild(elOpt);
+                });
+            }
+        }
+
+        // --- NAVEGACIÓN WEB GENERAL ---
+        function navegarA(vista, elemento) {
+            document.querySelectorAll('#nav-menu a').forEach(link => link.classList.remove('active'));
+            if (elemento) elemento.classList.add('active');
+
+            const hero = document.getElementById('seccion-hero');
+            const planes = document.getElementById('contenedor-vista-planes');
+            const clases = document.getElementById('contenedor-vista-clases');
+
+            if (vista === 'inicio') { hero.style.display = 'block'; planes.style.display = 'block'; clases.style.display = 'block'; } 
+            else if (vista === 'sedes') { hero.style.display = 'block'; planes.style.display = 'none'; clases.style.display = 'none'; } 
+            else if (vista === 'planes') { hero.style.display = 'none'; planes.style.display = 'block'; clases.style.display = 'none'; } 
+            else if (vista === 'clases') { hero.style.display = 'none'; planes.style.display = 'none'; clases.style.display = 'block'; }
+        }
+
+        // --- MODAL LOGIN APP ---
+        const modalSoyFitness = document.getElementById('auth-modal-screen');
+        document.getElementById('soy-fitness-btn').addEventListener('click', () => modalSoyFitness.style.display = 'flex');
+        document.getElementById('close-modal-btn').addEventListener('click', () => modalSoyFitness.style.display = 'none');
+
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('form-login-block').classList.toggle('active', isLogin);
+            document.getElementById('form-register-block').classList.toggle('active', !isLogin);
+            document.querySelectorAll('.auth-tab')[0].classList.toggle('active', isLogin);
+            document.querySelectorAll('.auth-tab')[1].classList.toggle('active', !isLogin);
+        }
+
+        const p1 = document.getElementById('app-pwd-1'), p2 = document.getElementById('app-pwd-2');
+        function verificarPw() { p2.style.outline = (p1.value === p2.value) ? '2px solid #48BB78' : '2px solid #E53E3E'; }
+        p1.addEventListener('input', verificarPw); p2.addEventListener('input', verificarPw);
+
+        function procesarRegistroApp(e) {
+            e.preventDefault();
+            if(p1.value !== p2.value) { document.getElementById('pwd-error-msg').style.display='block'; return; }
+            alert("Cuenta de App creada con éxito."); modalSoyFitness.style.display='none'; e.target.reset();
+        }
+
+        // --- CONTROL DEL FUNNEL DE COMPRA ---
+        let planEnMemoria = { nombre: 'Prime', precio: 100000 };
+
+        // --- GENERACIÓN DE NÚMERO DE MATRÍCULA ---
+        // Espacio de 900.000 combinaciones (100000-999999), suficiente margen frente a
+        // los 3.000-6.000 afiliados esperados. El backend debería tener una restricción
+        // UNIQUE en la columna "matricula" y, si la hay, este código reintenta con un
+        // número nuevo cuando la API responde que la matrícula ya existe.
+        function generarMatricula() {
+            const numero = Math.floor(100000 + Math.random() * 900000);
+            return 'FF-' + numero;
+        }
+
+        function abrirSelectorPlanes(planPorDefecto, precioPorDefecto) {
+            document.getElementById('pantalla-selector-planes').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            pisarPlanEnSelector(planPorDefecto, precioPorDefecto);
+        }
+
+        function cerrarSelectorPlanes() {
+            document.getElementById('pantalla-selector-planes').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function pisarPlanEnSelector(nombre, precio) {
+            planEnMemoria = { nombre, precio };
+            document.getElementById('selector-card-Active').classList.toggle('active', nombre === 'Active');
+            document.getElementById('selector-card-Prime').classList.toggle('active', nombre === 'Prime');
+        }
+
+        function mostrarDetallesCompra() {
+            const totalCalc = planEnMemoria.precio + 9900;
+            alert(`RESUMEN DE ELECCIÓN - PLAN ${planEnMemoria.nombre.toUpperCase()}\n\n` +
+                  `• Valor Mensualidad: $ ${planEnMemoria.precio.toLocaleString('es-CO')}\n` +
+                  `• Cuota de Inscripción: $ 9.900\n` +
+                  `--------------------------------------\n` +
+                  `TOTAL A PAGAR HOY: $ ${totalCalc.toLocaleString('es-CO')} COP`);
+        }
+
+        function avanzarAlRegistroPaso2() {
+            document.getElementById('pantalla-selector-planes').style.display = 'none';
+            
+            const totalAritmetico = planEnMemoria.precio + 9900;
+            const precioStr = planEnMemoria.precio.toLocaleString('es-CO');
+            const totalStr = totalAritmetico.toLocaleString('es-CO');
+
+            document.getElementById('resumen-nombre-plan').innerText = "Plan " + planEnMemoria.nombre;
+            document.getElementById('resumen-precio-mensual').innerText = "$ " + precioStr + "/mes";
+            document.getElementById('resumen-cobro-mensualidad').innerText = "$ " + precioStr;
+            document.getElementById('resumen-total-hoy').innerText = "$ " + totalStr;
+
+            document.getElementById('resumen-nombre-plan-p3').innerText = "Plan " + planEnMemoria.nombre;
+            document.getElementById('resumen-precio-mensual-p3').innerText = "$ " + precioStr + "/mes";
+            document.getElementById('resumen-cobro-mensualidad-p3').innerText = "$ " + precioStr;
+            document.getElementById('resumen-total-hoy-p3').innerText = "$ " + totalStr;
+
+            if(planEnMemoria.nombre === 'Prime') {
+                document.getElementById('resumen-perk-plan').innerText = "📢 Con el plan Prime puedes entrenar en varias sedes e invitar amigos!";
+                document.getElementById('resumen-perk-plan-p3').innerText = "📢 Con el plan Prime puedes entrenar en varias sedes e invitar amigos!";
+            } else {
+                document.getElementById('resumen-perk-plan').innerText = "⚡ Plan básico ideal para entrenar a tu propio ritmo en la sede.";
+                document.getElementById('resumen-perk-plan-p3').innerText = "⚡ Plan básico ideal para entrenar a tu propio ritmo en la sede.";
+            }
+
+            document.getElementById('pantalla-checkout').style.display = 'block';
+        }
+
+        function volverAlPaso1Selector() {
+            document.getElementById('pantalla-checkout').style.display = 'none';
+            document.getElementById('pantalla-selector-planes').style.display = 'block';
+        }
+
+        function avanzarAlPaso3Pago(e) {
+            e.preventDefault();
+            document.getElementById('pantalla-checkout').style.display = 'none';
+            document.getElementById('pantalla-checkout-paso3').style.display = 'block';
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('nav-menu').classList.toggle('open');
+        });
+
+        function regresarAlPaso2DatosPersonales() {
+            document.getElementById('pantalla-checkout-paso3').style.display = 'none';
+            document.getElementById('pantalla-checkout').style.display = 'block';
+        }
+
+        function evaluarMetodoPago() {
+            const metodo = document.getElementById('sf-forma-pago').value;
+            const cajaTarjeta = document.getElementById('box-tarjeta-segura');
+            const numInputs = ["sf-card-number", "sf-card-name", "sf-card-date", "sf-card-ccv"];
+
+            if(metodo === 'credito' || metodo === 'debito') {
+                cajaTarjeta.style.display = 'block';
+                numInputs.forEach(id => document.getElementById(id).required = true);
+            } else {
+                cajaTarjeta.style.display = 'none';
+                numInputs.forEach(id => document.getElementById(id).required = false);
+            }
+        }
+
+     async function finalizarCompraTotal(e) {
+    e.preventDefault();
+
+    // 1. Capturar los datos reales de los inputs del formulario de registro y pagos
+    const formEmbudo = document.getElementById('form-embudo-ventas');
+    const formPago = document.getElementById('form-pago-paso3');
+
+    const datosMatricula = {
+        // Número de matrícula generado en la inscripción
+        matricula: generarMatricula(),
+
+        // Datos Personales (Paso 2)
+        tipo_doc: formEmbudo ? formEmbudo.querySelector('select')?.value || 'Cédula de Ciudadanía' : 'Cédula de Ciudadanía',
+        documento: formEmbudo ? formEmbudo.querySelector('input[type="number"]')?.value || '' : '',
+        nombre: formEmbudo ? formEmbudo.querySelector('input[type="text"]')?.value || '' : '',
+        email: formEmbudo ? formEmbudo.querySelector('input[type="email"]')?.value || '' : '',
+        sexo: formEmbudo ? formEmbudo.querySelectorAll('select')[1]?.value || 'No especificado' : 'No especificado',
+        telefono: formEmbudo ? formEmbudo.querySelector('.sf-phone-input')?.value || '' : '',
+        fecha_nacimiento: formEmbudo ? formEmbudo.querySelector('input[type="date"]')?.value || '' : '',
+
+        // Datos de Ubicación (Paso 3)
+        departamento: document.getElementById('sf-depto')?.value || '',
+        ciudad: document.getElementById('sf-ciudad')?.value || '',
+        direccion: formPago ? formPago.querySelector('input[placeholder*="Calle"]')?.value || 'Sin dirección' : 'Sin dirección',
+        
+        // Plan seleccionado en memoria
+        plan: "Plan " + (window.planEnMemoria?.nombre || 'Prime')
+    };
+
+    console.log("Enviando datos reales a Node.js:", datosMatricula);
+
+    // 2. Enviar los datos al backend para guardarlos en MySQL
+    // Si la matrícula generada ya existe (columna UNIQUE en la BD), reintenta
+    // con un número nuevo hasta 5 veces antes de rendirse.
+    const MAX_INTENTOS = 5;
+    try {
+        let res, data;
+        for (let intento = 1; intento <= MAX_INTENTOS; intento++) {
+            res = await fetch('/api/afiliados', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(datosMatricula)
+            });
+            data = await res.json();
+
+            const esDuplicado = !res.ok && typeof data.error === 'string' &&
+                /matr[ií]cula|duplicad/i.test(data.error);
+
+            if (esDuplicado && intento < MAX_INTENTOS) {
+                datosMatricula.matricula = generarMatricula();
+                continue;
+            }
+            break;
+        }
+
+        if (res.ok) {
+            alert(`¡Matrícula completada con éxito en la Base de Datos!\n\nTu número de matrícula es: ${datosMatricula.matricula}\n\nSe ha procesado tu pago en pesos colombianos y el usuario fue registrado.`);
+            
+            // Limpiar y cerrar las pantallas del checkout
+            document.getElementById('pantalla-checkout-paso3').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            if(formEmbudo) formEmbudo.reset();
+            if(formPago) formPago.reset();
+            if(document.getElementById('box-tarjeta-segura')) document.getElementById('box-tarjeta-segura').style.display = 'none';
+            
+            // Opcional: Redirigir al panel de recepción para ver el resultado de inmediato
+            // window.location.href = 'recepcion.html';
+
+        } else {
+            alert(`Error al guardar: ${data.error}`);
+        }
+    } catch (error) {
+        console.error("Error conectando con la API:", error);
+        alert("No hay conexión con el servidor Node.js.");
+    }
+}
+    </script>
+</body>
+</html>
