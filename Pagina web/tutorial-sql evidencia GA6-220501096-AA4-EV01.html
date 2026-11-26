@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial SQL - Fit Faith</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00A8E8;      
+            --dark-bg: #0B1320;      
+            --dark-card: #162235;    
+            --light-bg: #E0E4E8;     
+            --text-dark: #0B1320;    
+            --text-light: #FFFFFF;   
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            padding: 20px 5%;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        header h1 span {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--text-light);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .indice {
+            background-color: #F8FAFC;
+            padding: 25px 40px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary);
+            margin-bottom: 40px;
+        }
+
+        .indice h2 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .indice ol {
+            padding-left: 20px;
+        }
+
+        .indice a {
+            text-decoration: none;
+            color: var(--dark-bg);
+            font-weight: 600;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            transition: var(--transition);
+        }
+
+        .indice a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .tema {
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px dashed #D1D5DB;
+        }
+
+        .tema h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .tema img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #E5E7EB;
+        }
+
+        .tema p {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #374151;
+            text-align: justify;
+        }
+
+        .codigo-sql {
+            background-color: var(--dark-bg);
+            color: #48BB78;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            margin: 15px 0;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .btn-volver {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-volver:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>FIT<span>FAITH</span> | Tutorial SQL</h1>
+        <p>Gestión de base de datos para afiliaciones y recepción</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="indice">
+            <h2>Índice del Tutorial</h2>
+            <ol>
+                <li><a href="#tema1">Guardar una nueva matrícula (INSERT)</a></li>
+                <li><a href="#tema2">Consultar afiliados en Recepción (SELECT)</a></li>
+                <li><a href="#tema3">Actualizar datos del usuario (UPDATE)</a></li>
+            </ol>
+        </div>
+
+        <section id="tema1" class="tema">
+            <h2>1. Guardar una nueva matrícula (INSERT)</h2>
+            <img src="img/insert-sql.png" alt="Insertar datos en MySQL">
+            <p>
+                Cuando un usuario completa el proceso de pago en la web principal y se ejecuta la función <code>finalizarCompraTotal()</code>, 
+                los datos del formulario (como el nombre, documento y matrícula generada) se envían mediante una petición POST a la ruta 
+                <code>/api/afiliados</code>. En el servidor Node.js, esta información se transforma en el siguiente comando SQL para ser guardada de forma persistente:
+            </p>
+            <div class="codigo-sql">
+                INSERT INTO afiliados (matricula, tipo_doc, documento, nombre, email, plan) <br>
+                VALUES ('FF-345912', 'Cédula de Ciudadanía', '1049639470', 'Sebastián Peñaloza', 'sebas@correo.com', 'Plan Prime');
+            </div>
+        </section>
+
+        <section id="tema2" class="tema">
+            <h2>2. Consultar afiliados en Recepción (SELECT)</h2>
+            <img src="img/select-sql.png" alt="Consultar datos en MySQL">
+            <p>
+                Para que el módulo de <strong>recepcion.html</strong> pueda mostrar en pantalla el listado de todos los clientes activos del gimnasio Fit Faith, 
+                el sistema realiza una petición GET. El servidor ejecuta un comando <strong>SELECT</strong> para extraer la información de la tabla de la base de datos. 
+                Si la recepcionista busca un documento en específico, se utiliza la cláusula <code>WHERE</code>:
+            </p>
+            <div class="codigo-sql">
+                -- Obtener todos los afiliados:<br>
+                SELECT * FROM afiliados;<br><br>
+                -- Buscar un cliente específico por documento:<br>
+                SELECT nombre, matricula, plan FROM afiliados WHERE documento = '1049639470';
+            </div>
+        </section>
+
+        <section id="tema3" class="tema">
+            <h2>3. Actualizar datos del usuario (UPDATE)</h2>
+            <img src="img/update-sql.png" alt="Actualizar datos en MySQL">
+            <p>
+                Si un afiliado decide cambiar su "Plan Active" al "Plan Prime" porque desea disfrutar de los beneficios multisoporte, 
+                el sistema no borra al usuario, sino que modifica su registro existente utilizando el comando <strong>UPDATE</strong>. 
+                Es fundamental incluir siempre la cláusula <code>WHERE</code> para no alterar los planes del resto de clientes.
+            </p>
+            <div class="codigo-sql">
+                UPDATE afiliados <br>
+                SET plan = 'Plan Prime' <br>
+                WHERE matricula = 'FF-345912';
+            </div>
+        </section>
+
+        <a href="index.html" class="btn-volver">← Regresar a la Web Principal</a>
+
+    </div>
+
+</body>
+</html>

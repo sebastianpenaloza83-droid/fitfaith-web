@@ -12,12 +12,12 @@
            VARIABLES Y CONFIGURACIÓN BASE
            ========================================================================== */
         :root {
-            --primary: #FF6B00;       /* Naranja Acanto */
-            --dark-bg: #1A2229;       /* Gris Carbón Fondo */
-            --dark-card: #252F38;     /* Gris Secundario para Tarjetas */
-            --light-bg: #F4F6F8;      /* Fondo Claro */
-            --text-dark: #1A2229;
-            --text-light: #FFFFFF;
+            --primary: #00A8E8;      /* Azul Luminoso (Salud y Alegría) */
+            --dark-bg: #0B1320;      /* Azul Marino Profundo (Confianza y Fe) */
+            --dark-card: #162235;    /* Azul Marino Secundario para Tarjetas */
+            --light-bg: #E0E4E8;     /* Plateado Claro / Gris Metálico */
+            --text-dark: #0B1320;    /* Texto oscuro (usando el Azul Marino Profundo) */
+            --text-light: #FFFFFF;   /* Blanco puro */
             --transition: all 0.3s ease;
         }
 
@@ -215,7 +215,6 @@
         }
         .btn-back-checkout:hover { color: var(--primary); }
 
-        /* Paso 1: Tarjetas Selectoras con textos optimizados */
         .selector-cards-container {
             display: flex;
             gap: 25px;
@@ -281,7 +280,6 @@
         }
         .btn-continuar-reg:hover { background: #e05e00; }
 
-        /* Estructura del Formulario (Optimizado Tamaño Smart Fit) */
         .checkout-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; min-height: calc(100vh - 75px); }
         .checkout-form-area { padding: 50px 10%; max-width: 780px; margin: 0 auto; width: 100%; }
         
@@ -289,7 +287,6 @@
 
         .sf-group { margin-bottom: 24px; }
         
-        /* Etiquetas en Mayúscula, Negrita y más Grandes */
         .sf-group label { 
             display: block; 
             font-size: 14px; 
@@ -300,7 +297,6 @@
             letter-spacing: 0.5px;
         }
         
-        /* Inputs Robustos con altura Smart Fit (56px) y letra de 16px */
         .sf-input { 
             width: 100%; 
             height: 56px; 
@@ -314,17 +310,14 @@
         }
         .sf-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.15); }
 
-        /* Campo de Teléfono Robusto */
         .sf-phone-wrapper { display: flex; border: 1px solid #D1D5DB; border-radius: 6px; overflow: hidden; height: 56px; }
         .sf-phone-wrapper:focus-within { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.15); }
         .sf-prefix { background: #F3F4F6; padding: 0 16px; display: flex; align-items: center; font-size: 16px; color: #4B5563; font-weight: 600; border-right: 1px solid #D1D5DB; }
         .sf-phone-input { border: none; width: 100%; padding: 0 16px; font-size: 16px; outline: none; }
 
-        /* Listado de Checkboxes y Opt-ins más grandes y legibles */
         .sf-opt-in-list { margin: 35px 0; display: flex; flex-direction: column; gap: 18px; }
         .sf-check-row { display: flex; align-items: flex-start; gap: 14px; font-size: 14px; color: #374151; cursor: pointer; line-height: 1.5; }
         
-        /* Checkbox aumentado para fácil pulsación táctil */
         .sf-check-row input { 
             margin-top: 2px; 
             width: 20px; 
@@ -336,7 +329,6 @@
         .sf-check-row a { color: #0284C7; text-decoration: none; font-weight: 600; }
         .sf-check-row a:hover { text-decoration: underline; }
 
-        /* Botón de Continuar Formulario Gigante y Premium */
         .btn-sf-continue { 
             width: 100%; 
             height: 58px; 
@@ -363,7 +355,6 @@
             display: none;
         }
 
-        /* Sidebar del resumen de compra con textos escalados */
         .checkout-sidebar { background-color: #F8FAFC; border-left: 1px solid #E5E7EB; padding: 50px 8%; }
         .sidebar-title { font-size: 22px; font-weight: 700; color: #111827; margin-bottom: 25px; }
 
@@ -383,7 +374,6 @@
 
         footer { background-color: var(--dark-bg); color: var(--text-light); text-align: center; padding: 20px; font-size: 12px; margin-top: 40px; border-top: 3px solid var(--primary); }
 
-        /* Media Queries */
         @media (min-width: 768px) { .hero h1 { font-size: 36px; } .sede-info-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 1024px) { .hero h1 { font-size: 42px; } .sede-info-grid { grid-template-columns: repeat(3, 1fr); } .logo-text { font-size: 24px; } }
         
@@ -501,7 +491,7 @@
             <div id="form-login-block" class="auth-form active">
                 <div class="auth-title">Plataforma de Miembros</div>
                 <div class="auth-subtitle">Ingresa tus credenciales para acceder</div>
-                <form onsubmit="event.preventDefault(); alert('Sesión iniciada con éxito.');">
+                <form onsubmit="event.preventDefault(); alert('Sesión iniciada con éxito.'); this.reset(); modalSoyFitness.style.display = 'none';">
                     <div class="form-group"><input type="email" class="form-input" placeholder="Correo electrónico registrado" required></div>
                     <div class="form-group"><input type="password" class="form-input" placeholder="Contraseña" required></div>
                     <button type="submit" class="btn-auth-submit">Iniciar Sesión</button>
@@ -857,12 +847,9 @@
 
         // --- CONTROL DEL FUNNEL DE COMPRA ---
         let planEnMemoria = { nombre: 'Prime', precio: 100000 };
+        window.planEnMemoria = planEnMemoria;
 
         // --- GENERACIÓN DE NÚMERO DE MATRÍCULA ---
-        // Espacio de 900.000 combinaciones (100000-999999), suficiente margen frente a
-        // los 3.000-6.000 afiliados esperados. El backend debería tener una restricción
-        // UNIQUE en la columna "matricula" y, si la hay, este código reintenta con un
-        // número nuevo cuando la API responde que la matrícula ya existe.
         function generarMatricula() {
             const numero = Math.floor(100000 + Math.random() * 900000);
             return 'FF-' + numero;
@@ -881,6 +868,7 @@
 
         function pisarPlanEnSelector(nombre, precio) {
             planEnMemoria = { nombre, precio };
+            window.planEnMemoria = planEnMemoria;
             document.getElementById('selector-card-Active').classList.toggle('active', nombre === 'Active');
             document.getElementById('selector-card-Prime').classList.toggle('active', nombre === 'Prime');
         }
@@ -956,82 +944,67 @@
             }
         }
 
-     async function finalizarCompraTotal(e) {
-    e.preventDefault();
+        async function finalizarCompraTotal(e) {
+            e.preventDefault();
 
-    // 1. Capturar los datos reales de los inputs del formulario de registro y pagos
-    const formEmbudo = document.getElementById('form-embudo-ventas');
-    const formPago = document.getElementById('form-pago-paso3');
+            const formEmbudo = document.getElementById('form-embudo-ventas');
+            const formPago = document.getElementById('form-pago-paso3');
 
-    const datosMatricula = {
-        // Número de matrícula generado en la inscripción
-        matricula: generarMatricula(),
+            const datosMatricula = {
+                matricula: generarMatricula(),
+                tipo_doc: formEmbudo ? formEmbudo.querySelector('select')?.value || 'Cédula de Ciudadanía' : 'Cédula de Ciudadanía',
+                documento: formEmbudo ? formEmbudo.querySelector('input[type="number"]')?.value || '' : '',
+                nombre: formEmbudo ? formEmbudo.querySelector('input[type="text"]')?.value || '' : '',
+                email: formEmbudo ? formEmbudo.querySelector('input[type="email"]')?.value || '' : '',
+                sexo: formEmbudo ? formEmbudo.querySelectorAll('select')[1]?.value || 'No especificado' : 'No especificado',
+                telefono: formEmbudo ? formEmbudo.querySelector('.sf-phone-input')?.value || '' : '',
+                fecha_nacimiento: formEmbudo ? formEmbudo.querySelector('input[type="date"]')?.value || '' : '',
+                departamento: document.getElementById('sf-depto')?.value || '',
+                ciudad: document.getElementById('sf-ciudad')?.value || '',
+                direccion: formPago ? formPago.querySelector('input[placeholder*="Calle"]')?.value || 'Sin dirección' : 'Sin dirección',
+                plan: "Plan " + planEnMemoria.nombre
+            };
 
-        // Datos Personales (Paso 2)
-        tipo_doc: formEmbudo ? formEmbudo.querySelector('select')?.value || 'Cédula de Ciudadanía' : 'Cédula de Ciudadanía',
-        documento: formEmbudo ? formEmbudo.querySelector('input[type="number"]')?.value || '' : '',
-        nombre: formEmbudo ? formEmbudo.querySelector('input[type="text"]')?.value || '' : '',
-        email: formEmbudo ? formEmbudo.querySelector('input[type="email"]')?.value || '' : '',
-        sexo: formEmbudo ? formEmbudo.querySelectorAll('select')[1]?.value || 'No especificado' : 'No especificado',
-        telefono: formEmbudo ? formEmbudo.querySelector('.sf-phone-input')?.value || '' : '',
-        fecha_nacimiento: formEmbudo ? formEmbudo.querySelector('input[type="date"]')?.value || '' : '',
+            console.log("Enviando datos reales a Node.js:", datosMatricula);
 
-        // Datos de Ubicación (Paso 3)
-        departamento: document.getElementById('sf-depto')?.value || '',
-        ciudad: document.getElementById('sf-ciudad')?.value || '',
-        direccion: formPago ? formPago.querySelector('input[placeholder*="Calle"]')?.value || 'Sin dirección' : 'Sin dirección',
-        
-        // Plan seleccionado en memoria
-        plan: "Plan " + (window.planEnMemoria?.nombre || 'Prime')
-    };
+            const MAX_INTENTOS = 5;
+            try {
+                let res, data;
+                for (let intento = 1; intento <= MAX_INTENTOS; intento++) {
+                    res = await fetch('/api/afiliados', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(datosMatricula)
+                    });
+                    data = await res.json();
 
-    console.log("Enviando datos reales a Node.js:", datosMatricula);
+                    const esDuplicado = !res.ok && typeof data.error === 'string' &&
+                        /matr[ií]cula|duplicad/i.test(data.error);
 
-    // 2. Enviar los datos al backend para guardarlos en MySQL
-    // Si la matrícula generada ya existe (columna UNIQUE en la BD), reintenta
-    // con un número nuevo hasta 5 veces antes de rendirse.
-    const MAX_INTENTOS = 5;
-    try {
-        let res, data;
-        for (let intento = 1; intento <= MAX_INTENTOS; intento++) {
-            res = await fetch('/api/afiliados', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(datosMatricula)
-            });
-            data = await res.json();
+                    if (esDuplicado && intento < MAX_INTENTOS) {
+                        datosMatricula.matricula = generarMatricula();
+                        continue;
+                    }
+                    break;
+                }
 
-            const esDuplicado = !res.ok && typeof data.error === 'string' &&
-                /matr[ií]cula|duplicad/i.test(data.error);
-
-            if (esDuplicado && intento < MAX_INTENTOS) {
-                datosMatricula.matricula = generarMatricula();
-                continue;
+                if (res.ok) {
+                    alert(`¡Matrícula completada con éxito en la Base de Datos!\n\nTu número de matrícula es: ${datosMatricula.matricula}\n\nSe ha procesado tu pago en pesos colombianos y el usuario fue registrado.`);
+                    
+                    document.getElementById('pantalla-checkout-paso3').style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                    if(formEmbudo) formEmbudo.reset();
+                    if(formPago) formPago.reset();
+                    if(document.getElementById('box-tarjeta-segura')) document.getElementById('box-tarjeta-segura').style.display = 'none';
+                    pisarPlanEnSelector('Prime', 100000);
+                } else {
+                    alert(`Error al guardar: ${data.error}`);
+                }
+            } catch (error) {
+                console.error("Error conectando con la API:", error);
+                alert("No hay conexión con el servidor Node.js.");
             }
-            break;
         }
-
-        if (res.ok) {
-            alert(`¡Matrícula completada con éxito en la Base de Datos!\n\nTu número de matrícula es: ${datosMatricula.matricula}\n\nSe ha procesado tu pago en pesos colombianos y el usuario fue registrado.`);
-            
-            // Limpiar y cerrar las pantallas del checkout
-            document.getElementById('pantalla-checkout-paso3').style.display = 'none';
-            document.body.style.overflow = 'auto';
-            if(formEmbudo) formEmbudo.reset();
-            if(formPago) formPago.reset();
-            if(document.getElementById('box-tarjeta-segura')) document.getElementById('box-tarjeta-segura').style.display = 'none';
-            
-            // Opcional: Redirigir al panel de recepción para ver el resultado de inmediato
-            // window.location.href = 'recepcion.html';
-
-        } else {
-            alert(`Error al guardar: ${data.error}`);
-        }
-    } catch (error) {
-        console.error("Error conectando con la API:", error);
-        alert("No hay conexión con el servidor Node.js.");
-    }
-}
     </script>
 </body>
 </html>

@@ -2,8 +2,8 @@ const mysql = require('mysql2');
 
 const connection = mysql.createConnection({
   host: 'localhost',
-  user: 'root',          // Tu usuario de MySQL
-  password: 'Andeteiquer007*',          // contraseña de MySQL
+  user: 'root',          // Usuario de MySQL
+  password: 'Andeteiquer007*',          // Contraseña de MySQL
   database: 'FitFaith_db' // <-- Actualizado a FitFaith_db
 });
 

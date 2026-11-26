@@ -9,19 +9,18 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         :root {
-            --primary: #FF6B00;
-            --primary-dark: #e05e00;
-            --dark-bg: #1A2229;
-            --dark-card: #252F38;
-            --light-bg: #F4F6F8;
-            --text-dark: #1A2229;
+            --primary: #00A8E8;          /* Azul Luminoso (Salud y Alegría) */
+            --primary-dark: #008CBA;     /* Azul más oscuro para efecto hover */
+            --dark-bg: #0B1320;          /* Azul Marino Profundo (Confianza) */
+            --dark-card: #162235;        /* Azul Marino Secundario para Tarjetas */
+            --light-bg: #E0E4E8;         /* Plateado Claro / Gris Metálico */
+            --text-dark: #0B1320;        /* Texto oscuro con base azul */
             --transition: all 0.3s ease;
 
-            /* Alinea las variables de Bootstrap con la paleta de marca */
-            --bs-primary: #FF6B00;
-            --bs-primary-rgb: 255, 107, 0;
-            --bs-info: #1A2229;
-            --bs-info-rgb: 26, 34, 41;
+            --bs-primary: #00A8E8;
+            --bs-primary-rgb: 0, 168, 232;
+            --bs-info: #0B1320;
+            --bs-info-rgb: 11, 19, 32;
         }
 
         * { font-family: 'Poppins', sans-serif; }
@@ -61,7 +60,6 @@
         .info-label { font-size: 0.85rem; color: #6B7280; font-weight: 500; margin-bottom: 1px; }
         .info-value { font-size: 1rem; color: #111827; font-weight: 600; margin-bottom: 12px; }
 
-        /* --- BOTONES: mismo lenguaje visual que index.html (píldora + glow naranja) --- */
         .btn-primary-fit {
             background-color: var(--primary);
             color: white;
@@ -111,12 +109,10 @@
 
         .btn-outline-secondary { border-radius: 25px; }
 
-        /* --- TABLA --- */
         .table-dark, thead.table-dark { --bs-table-bg: var(--dark-bg); }
         .table > :not(caption) > * > * { vertical-align: middle; }
         .table-hover > tbody > tr:hover > * { background-color: rgba(255, 107, 0, 0.06); }
 
-        /* Badge de número de matrícula (acento de marca) */
         .badge.bg-primary {
             background-color: var(--primary) !important;
             font-weight: 700;
@@ -125,13 +121,11 @@
             background-color: var(--dark-card) !important;
         }
 
-        /* --- FORMULARIOS / FILTROS --- */
         .form-control:focus, .form-select:focus {
             border-color: var(--primary);
             box-shadow: 0 0 0 0.2rem rgba(255, 107, 0, 0.2);
         }
 
-        /* --- Detalle de matrícula, coherente con el naranja de marca --- */
         #det-matricula.text-primary { color: var(--primary) !important; }
     </style>
 </head>
@@ -293,7 +287,7 @@
         let idAfiliadoActual = null;
         let fotoBase64 = null;
         let afiliadoActualObj = null;
-        let listaAfiliadosGlobal = []; // Guardamos la lista original para los filtros
+        let listaAfiliadosGlobal = [];
 
         async function cargarAfiliados() {
             try {
@@ -355,7 +349,6 @@
             });
         }
 
-        // LÓGICA DE FILTRADO EN TIEMPO REAL
         function aplicarFiltros() {
             const valDoc = document.getElementById('filtro-documento').value.toLowerCase().trim();
             const valMat = document.getElementById('filtro-matricula').value.toLowerCase().trim();
